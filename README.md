@@ -1,6 +1,6 @@
 # City Rank AI
 
-Ranks **29 Canadian cities** on living standards: the largest metro areas, with Toronto split into its ten biggest GTA cities (Toronto, Mississauga, Brampton, Markham, Vaughan, Oakville, Richmond Hill, Milton, Ajax, Pickering). Each is scored on:
+Ranks **30 Canadian cities** on living standards: the largest metro areas, with Toronto split into its biggest GTA cities (Toronto, Scarborough, Mississauga, Brampton, Markham, Vaughan, Oakville, Richmond Hill, Milton, Ajax, Pickering). Each is scored on:
 
 - safety
 - jobs and economy
@@ -16,7 +16,7 @@ All data comes from public APIs. A GitHub Actions workflow refreshes the data an
 
 ## What's on the site
 
-- **Rankings page.** An overall score (0–100) and seven category scores per city. Sliders let you set your own priorities, and the table re-ranks instantly.
+- **Rankings page.** An overall score (0–100) and seven category scores per city. One-click presets (Balanced, Big-city life, Quiet & affordable) or sliders let you set your own priorities, and the table re-ranks instantly.
 - **City pages.** Category scores and ranks, current weather and a 7-day forecast, 12 months of temperature, rain and snow charts, rank history, rush-hour congestion (every sampled day plus a Monday–Friday breakdown), and every underlying metric with its source and period.
 - **Compare page.** Pick any three cities and see every score, statistic and chart side by side, with the best of the three highlighted. The selection is in the URL, so comparisons can be shared.
 
@@ -26,7 +26,8 @@ All data comes from public APIs. A GitHub Actions workflow refreshes the data an
 |---|---|---|
 | Climate, current weather, air quality | [Open-Meteo](https://open-meteo.com/) (forecast, archive and air-quality APIs) | No |
 | Safety | Statistics Canada – Crime Severity Index by metro area (35-10-0026-01) and by Ontario police service (35-10-0188-01) | No |
-| Jobs & economy | Statistics Canada – Labour Force Survey (14-10-0459-01), Population estimates by metro area and municipality (17-10-0148-01, 17-10-0155-01) | No |
+| Jobs & economy | Statistics Canada – Labour Force Survey (14-10-0459-01) | No |
+| Population (shown, not scored) | Statistics Canada – Population estimates by metro area and municipality (17-10-0148-01, 17-10-0155-01) | No |
 | Housing cost | CMHC average rents via Statistics Canada (34-10-0133-01) | No |
 | Amenities | OpenStreetMap via the Overpass API | No |
 | Traffic | [TomTom Traffic Flow API](https://developer.tomtom.com/) | Yes (free tier) |

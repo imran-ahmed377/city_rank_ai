@@ -4,7 +4,7 @@ Guidance for Claude Code (and humans) working in this repository.
 
 ## What this project is
 
-**City Rank AI** ranks 29 Canadian cities (the largest metro areas, with Toronto split into 10 GTA municipalities) on living standards:
+**City Rank AI** ranks 30 Canadian cities (the largest metro areas, with Toronto split into 10 GTA municipalities plus Scarborough) on living standards:
 safety, jobs, housing cost, climate, air quality, traffic and amenities. All
 data comes from public APIs.
 
@@ -98,3 +98,6 @@ Generated folders are git-ignored on `main`:
 - **GTA cities use mixed data levels.** Population comes from the municipality (CSD table) and crime from the police service (`crime.POLICE_SERVICES`). Jobs and rent use the Toronto CMA (`GEO_IDS.update({slug: ... for slug in GTA_SLUGS})`), labelled via `cities.metro_period`. Each StatCan module lists its mappings in `STATCAN_TABLES`, which `scripts/check_statcan_ids.py` verifies.
 - **Several cities can share one StatCan series.** `statcan.fetch_series` requests each distinct coordinate once and fans the result out to every key.
 - **Amenities has a 20-minute time budget per run** and processes cities stalest-first. Cities not reached keep their old values and go first next time.
+- **Scarborough is not a municipality** (part of the City of Toronto since 1998). It has its own location-based data, but shares Toronto Police crime figures and has no population (`population.NOT_PUBLISHED`). "Toronto" includes it.
+- **"Missing" means missing any expected metric.** `store.cities_missing(..., metrics)` is fed the catalog's metric keys per source, so adding a metric to a source makes existing cities refetch on the next runs. A metric that can never exist for a city (Scarborough's population) is retried every run, so keep such cases to cheap sources.
+- **Changing default weights?** Bump the localStorage key in `static/rankings.js` (`city-rank-weights-vN`), or returning visitors keep their old saved weights. Keep `PRESETS[0]` ("balanced") equal to the category defaults (a test checks this).

@@ -9,7 +9,7 @@ Two tables are used:
 
 * 35-10-0026-01 - CSI by census metropolitan area (most of our cities).
 * 35-10-0188-01 - CSI by police service in Ontario, for places that are not a
-  whole CMA:
+  whole CMA (Scarborough shares the Toronto Police Service figure):
     - the GTA municipalities (Toronto is split into its cities; each gets the
       police service that patrols it - e.g. Mississauga and Brampton share Peel
       Regional Police, Markham/Vaughan/Richmond Hill share York Regional Police);
@@ -67,6 +67,7 @@ DURHAM_POLICE = (167, "Durham Regional Police")             # "Durham Region (Os
 
 POLICE_SERVICES: dict[str, tuple[int, str]] = {
     "toronto": TORONTO_POLICE,
+    "scarborough": TORONTO_POLICE,          # part of the City of Toronto since 1998
     "mississauga": PEEL_POLICE,
     "brampton": PEEL_POLICE,
     "markham": YORK_POLICE,

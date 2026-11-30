@@ -17,6 +17,7 @@ from typing import Any, Sequence
 import pandas as pd
 
 from . import config
+from .catalog import METRICS
 from .cities import CITIES, City
 from .dashboard import render_site
 from .http import build_session
@@ -56,12 +57,15 @@ def run_sources(
 
         # Decide which cities to fetch:
         #  - stale (or forced) source        -> all cities
-        #  - fresh source, some cities empty -> only those cities (e.g. a city whose
-        #    request timed out last time gets retried without refetching everyone)
+        #  - fresh source, some cities lacking data -> only those cities (e.g. a city
+        #    whose request timed out last time, or that lacks a newly added metric,
+        #    gets retried without refetching everyone)
         #  - fresh and complete              -> nothing, use stored data
         targets = list(cities)
         if not force and store.is_fresh(source.name, source.ttl_hours, now):
-            missing = set(store.cities_missing(source.name, [c.slug for c in cities]))
+            # Every metric this source should provide, per the catalog.
+            expected = [m.key for m in METRICS if m.source == source.name]
+            missing = set(store.cities_missing(source.name, [c.slug for c in cities], expected))
             targets = [c for c in cities if c.slug in missing]
             if not targets:
                 fetched = store.last_fetched(source.name)

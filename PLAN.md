@@ -65,6 +65,16 @@ This file tracks what has been built and what comes next. Tick items off as they
 - [ ] Show trend arrows in the rankings table (rank change versus 7 days ago, from `history/rankings.csv`).
 - [ ] Shareable weight presets in the URL (for example `#safety=8&housing=10`).
 
+### Ranking balance (2026-11-30)
+- [x] Fixed the small-city bias. With live data, the correlation between city size and score was −0.39: Milton ranked #1 with an amenities score of 1, and Toronto ranked #22.
+  - [x] Amenities default weight 1 → 4 (5% → 17%).
+  - [x] Population growth is no longer scored (info only). It mostly rewarded fast-growing suburbs.
+  - [x] Amenities data: count bus stops as well (`highway=bus_stop`; St. Catharines showed 77 stops), and add restaurants and cafés, culture, and universities and colleges.
+  - [x] Presets: Balanced (the default), Big-city life, Quiet & affordable.
+  - Tested and rejected: a "job-market size" category (GTA suburbs inherit Toronto's 3.8M jobs and flood the top) and log-scaled amenity counts (they make the bias worse).
+- [x] Added Scarborough as its own GTA entry (part of the City of Toronto: shares Toronto Police crime figures, no population figure).
+- [ ] After the deploy, check the live correlation between size and score (it should be about 0 once all cities have the new amenity metrics, which takes 2–3 runs).
+
 ## Phase 3: Later / ideas
 
 - [ ] AI-written daily summary of rank changes. The user decided against this for now; it would need an Anthropic API key secret.
@@ -85,6 +95,8 @@ This file tracks what has been built and what comes next. Tick items off as they
 | 2026-10-14 | Rankings page plus one page per city | Keeps pages small; per-city weather charts live on the city pages. |
 | 2026-10-14 | Min-max scaling | Easy to explain ("best = 100, worst = 0"). Can be revisited if outliers dominate. |
 | 2026-10-26 | Hourly workflow runs | Scheduled runs started 2–4 h late and missed rush hour. Hourly runs catch every city; Actions minutes are free for public repos. |
+| 2026-11-30 | Amenities weight 4, growth unscored, presets | Removes the small-city bias (size↔score correlation −0.39 → ~0) while letting visitors choose their own lifestyle. |
+| 2026-11-30 | Add Scarborough | Owner's request. It shares Toronto Police crime figures and has no population estimate. |
 | 2026-11-04 | Split Toronto into 10 GTA cities in the main ranking | Owner's choice. Jobs and rent stay CMA-level (no municipal data), so GTA cities tie on those. |
 | 2026-11-04 | External hourly trigger (cron-job.org) | GitHub's schedule runs only every ~5–7 h; traffic needs every rush hour. All free. |
 | 2026-11-04 | Keep every traffic reading | The owner wants the accumulated history. Growth is a few MB per year. |

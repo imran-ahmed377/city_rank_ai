@@ -36,6 +36,14 @@ def test_cities_missing(store):
     assert store.cities_missing("crime", ["toronto", "oshawa"]) == ["oshawa"]
 
 
+def test_cities_missing_counts_a_missing_metric(store):
+    # Toronto has the old metric but not a newly added one -> it must be retried.
+    store.save_metrics("amenities", make_metrics([("toronto", "parks_10km", 5), ("montreal", "parks_10km", 6),
+                                                  ("montreal", "culture_10km", 7)]))
+    expected = ["parks_10km", "culture_10km"]
+    assert store.cities_missing("amenities", ["toronto", "montreal"], expected) == ["toronto"]
+
+
 def test_append_history_dedupes_and_prunes(store):
     now = datetime(2026, 3, 1, tzinfo=timezone.utc)
     old = pd.DataFrame({"t": [format_ts(now - timedelta(days=200))], "city": ["toronto"], "v": [1]})

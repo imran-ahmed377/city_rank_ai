@@ -25,7 +25,7 @@ import pandas as pd
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import config
-from .catalog import CATEGORIES, METRICS, METRICS_BY_KEY, Metric
+from .catalog import CATEGORIES, METRICS, METRICS_BY_KEY, PRESETS, Metric
 from .cities import CITIES, CITIES_BY_SLUG, GTA_SLUGS, City
 from .scoring import RankingResult, category_ranks
 from .sources import SOURCES_BY_NAME
@@ -139,6 +139,7 @@ def build_index_context(result: RankingResult, run_status: dict[str, Any]) -> di
             for c in CATEGORIES
         ],
         "rows": rows,
+        "presets": [{"key": p.key, "label": p.label, "description": p.description, "weights": p.weights} for p in PRESETS],
         "sources": sources,
         "metrics_by_category": {
             c.key: [m.label for m in METRICS if m.category == c.key] for c in CATEGORIES

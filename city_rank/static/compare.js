@@ -2,8 +2,9 @@
  *
  * How it works
  *  - compare.html embeds a summary of every city (built by dashboard.build_compare_context).
- *  - Three <select> pickers choose the cities; the choice is mirrored in the URL
- *    hash (#toronto,calgary,halifax) so a comparison can be shared or bookmarked.
+ *  - Three custom dropdowns choose the cities (glass-styled, see createPicker); the
+ *    choice is mirrored in the URL hash (#toronto,calgary,halifax) so a comparison
+ *    can be shared or bookmarked.
  *  - Every section is a 3-column grid. Each "row" is a full-width label followed by
  *    one cell per city, so values line up like Apple's product comparison pages.
  *  - "Best" marks the strongest of the three cities on a measure (only when at
@@ -17,7 +18,7 @@
   const C = window.CityRankCharts;
   const D = JSON.parse(document.getElementById("compare-data").textContent);
   const COLUMNS = 3;
-  const pickers = Array.from(document.querySelectorAll(".city-select"));
+  let pickers = [];   // one per column, built by setupPickers()
 
   // ---- Small utilities ---------------------------------------------------------------
 
@@ -69,30 +70,169 @@
   let picks = initialPicks();
   const cities = () => picks.map((slug) => D.cities[slug]);
 
-  // Fill each <select> with every city in rank order; wire up changes.
+  // A city was picked in one column.
+  function onPick(column, chosen) {
+    const other = picks.indexOf(chosen);
+    // Picking a city already shown in another column swaps the two columns.
+    if (other !== -1 && other !== column) picks[other] = picks[column];
+    picks[column] = chosen;
+    history.replaceState(null, "", "#" + picks.join(","));
+    render();
+  }
+
+  // Turn each .city-select box in the template into a working dropdown.
   function setupPickers() {
-    pickers.forEach((select, column) => {
-      select.innerHTML = D.order.map((slug) => {
+    pickers = Array.from(document.querySelectorAll(".city-select")).map(createPicker);
+  }
+
+  // ---- City picker: a custom glass dropdown --------------------------------------------
+  //
+  // An open native <select> is drawn by the browser and can't be styled, so this
+  // follows the WAI-ARIA "select-only combobox" pattern instead: keyboard focus
+  // stays on the box, the arrow keys move the highlighted city, Enter picks it,
+  // Escape closes, and typing letters jumps to a city by name.
+  //
+  // The open list is attached to <body> rather than inside the sticky header card:
+  // an element with backdrop-filter only lets its children blur what is inside it,
+  // so inside the card the list could not blur the page behind it.
+  function createPicker(box, column) {
+    const valueEl = box.querySelector(".picker-value");
+    const pop = document.createElement("div");
+    pop.className = "picker-pop";
+    pop.hidden = true;
+    pop.innerHTML = '<ul class="picker-list" role="listbox" id="' + box.id + '-list" aria-label="' +
+      esc(box.getAttribute("aria-label")) + '">' + D.order.map((slug, n) => {
         const c = D.cities[slug];
-        return '<option value="' + esc(slug) + '">' + esc(fmtRank(c.rank) + "  " + c.name + ", " + c.province) + "</option>";
-      }).join("");
-      select.addEventListener("change", () => {
-        const chosen = select.value;
-        const other = picks.indexOf(chosen);
-        // Picking a city already shown in another column swaps the two columns.
-        if (other !== -1 && other !== column) picks[other] = picks[column];
-        picks[column] = chosen;
-        history.replaceState(null, "", "#" + picks.join(","));
-        render();
-      });
+        return '<li role="option" id="' + box.id + "-opt-" + n + '" data-slug="' + esc(slug) + '" aria-selected="false">' +
+          '<span class="picker-rank">' + esc(fmtRank(c.rank)) + '</span><span class="picker-name">' +
+          esc(c.name + ", " + c.province) + "</span></li>";
+      }).join("") + "</ul>";
+    document.body.appendChild(pop);
+    const list = pop.firstChild;
+    const options = Array.from(list.children);
+    let value = null;        // slug currently shown in this column
+    let active = 0;          // index of the highlighted option while open
+    let typed = "";          // letters typed in quick succession (type-ahead)
+    let typedTimer = 0;
+
+    const isOpen = () => !pop.hidden;
+
+    // Highlight option n and keep it scrolled into view.
+    function highlight(n) {
+      active = Math.max(0, Math.min(options.length - 1, n));
+      options.forEach((o, k) => o.classList.toggle("is-active", k === active));
+      box.setAttribute("aria-activedescendant", options[active].id);
+      options[active].scrollIntoView({ block: "nearest" });
+    }
+
+    // Position the list under the box (or above it when there is more room there).
+    // It is position: fixed, so this re-runs on scroll and resize while open.
+    function place() {
+      const r = box.getBoundingClientRect();
+      const width = Math.min(Math.max(r.width, 240), window.innerWidth - 16);  // phones: wider than the narrow column
+      const below = window.innerHeight - r.bottom - 12;
+      const above = r.top - 12;
+      const up = below < 220 && above > below;
+      pop.style.width = width + "px";
+      pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) + "px";
+      pop.style.top = up ? "" : r.bottom + 6 + "px";
+      pop.style.bottom = up ? window.innerHeight - r.top + 6 + "px" : "";
+      list.style.maxHeight = Math.max(120, Math.min(360, (up ? above : below) - 6)) + "px";
+    }
+
+    function open() {
+      if (isOpen()) return;
+      pop.hidden = false;
+      box.setAttribute("aria-expanded", "true");
+      place();
+      highlight(Math.max(0, D.order.indexOf(value)));
+    }
+
+    function close() {
+      pop.hidden = true;
+      box.setAttribute("aria-expanded", "false");
+      box.removeAttribute("aria-activedescendant");
+    }
+
+    function choose(n) {
+      close();
+      if (options[n].dataset.slug !== value) onPick(column, options[n].dataset.slug);
+    }
+
+    // Jump to the next city whose name starts with the letters typed so far.
+    function typeAhead(ch) {
+      clearTimeout(typedTimer);
+      typed += ch.toLowerCase();
+      typedTimer = setTimeout(() => { typed = ""; }, 600);
+      const start = typed.length === 1 ? active + 1 : active;   // repeat a letter to cycle through matches
+      for (let k = 0; k < options.length; k++) {
+        const n = (start + k) % options.length;
+        if (D.cities[options[n].dataset.slug].name.toLowerCase().startsWith(typed)) { highlight(n); return; }
+      }
+    }
+
+    box.addEventListener("click", () => (isOpen() ? close() : open()));
+    box.addEventListener("blur", close);
+
+    box.addEventListener("keydown", (e) => {
+      const key = e.key;
+      if (e.altKey && key === "ArrowUp" && isOpen()) { e.preventDefault(); choose(active); return; }
+      if (key.length === 1 && key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        open();
+        typeAhead(key);
+        return;
+      }
+      if (!isOpen()) {
+        if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].includes(key)) {
+          e.preventDefault();
+          open();
+          if (key === "Home") highlight(0);
+          if (key === "End") highlight(options.length - 1);
+        }
+        return;
+      }
+      const moves = { ArrowDown: active + 1, ArrowUp: active - 1, PageDown: active + 10, PageUp: active - 10,
+                      Home: 0, End: options.length - 1 };
+      if (key in moves) { e.preventDefault(); highlight(moves[key]); }
+      else if (key === "Enter" || (key === " " && !typed)) { e.preventDefault(); choose(active); }
+      else if (key === " ") { e.preventDefault(); typeAhead(" "); }       // space inside a typed name ("St. ...")
+      else if (key === "Escape") { e.preventDefault(); close(); }
+      else if (key === "Tab") close();
     });
+
+    // Keep focus on the box when the list is clicked (otherwise blur would close it first).
+    pop.addEventListener("mousedown", (e) => e.preventDefault());
+    list.addEventListener("click", (e) => {
+      const li = e.target.closest("li");
+      if (li) choose(options.indexOf(li));
+    });
+    list.addEventListener("mousemove", (e) => {
+      const li = e.target.closest("li");
+      if (li && options.indexOf(li) !== active) {
+        active = options.indexOf(li);
+        options.forEach((o, k) => o.classList.toggle("is-active", k === active));   // no scrolling under the mouse
+        box.setAttribute("aria-activedescendant", li.id);
+      }
+    });
+    window.addEventListener("scroll", () => { if (isOpen()) place(); }, { passive: true });
+    window.addEventListener("resize", () => { if (isOpen()) place(); });
+
+    // Show a city in this column (called on every render).
+    function set(slug) {
+      value = slug;
+      const c = D.cities[slug];
+      valueEl.textContent = fmtRank(c.rank) + "  " + c.name + ", " + c.province;
+      options.forEach((o) => o.setAttribute("aria-selected", String(o.dataset.slug === slug)));
+    }
+
+    return { set };
   }
 
   // ---- Sections ---------------------------------------------------------------------------
 
   function renderHeader(list) {
     list.forEach((c, i) => {
-      pickers[i].value = c.slug;
+      pickers[i].set(c.slug);
       document.getElementById("meta-" + i).innerHTML =
         '<div class="pick-name">' + esc(c.name) + "</div>" +
         '<div class="muted small">' + esc(c.region) + " · " + esc(c.province) + "</div>";

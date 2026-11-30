@@ -5,14 +5,23 @@ For each city we count features within RADIUS_M metres of downtown:
 * parks_10km          leisure=park
 * healthcare_10km     amenity=hospital | clinic | doctors
 * schools_10km        amenity=school
-* transit_stops_10km  public_transport=platform (bus/tram/train stops)
+* transit_stops_10km  highway=bus_stop or public_transport=platform (bus, tram, train)
+* restaurants_10km    amenity=restaurant | cafe | fast_food | bar | pub
+* culture_10km        amenity=library | theatre | arts_centre | cinema, tourism=museum | gallery
+* universities_10km   amenity=university | college
+
+Bus stops are mapped in two ways in OpenStreetMap (highway=bus_stop and/or
+public_transport=platform). Counting only one of them badly undercounted some
+cities (St. Catharines showed 77 stops), so both are counted; a stop tagged both
+ways is counted once (Overpass unions remove duplicates).
 
 Every city is measured over the same circle, so the counts are directly
 comparable (no per-capita adjustment needed). OSM is community-mapped, so
-counts reflect mapping completeness as well as reality - good enough for a
-relative comparison, which is why Amenities has a low default weight.
+counts reflect mapping completeness as well as reality.
 
 Refreshed weekly (map data changes slowly and Overpass is a shared free service).
+A city takes about a minute to query, so a full refresh of all cities spreads
+over two or three runs (see TIME_BUDGET_MINUTES).
 Docs: https://wiki.openstreetmap.org/wiki/Overpass_API
 """
 
@@ -48,20 +57,31 @@ PAUSE_BETWEEN_CITIES_S = 2  # be polite to the shared Overpass server
 # (cities are processed stalest-first).
 TIME_BUDGET_MINUTES = 20
 
-# metric key -> Overpass filter. Order matters: results come back in this order.
-FEATURES: dict[str, str] = {
-    "parks_10km": 'nwr["leisure"="park"]',
-    "healthcare_10km": 'nwr["amenity"~"^(hospital|clinic|doctors)$"]',
-    "schools_10km": 'nwr["amenity"="school"]',
-    "transit_stops_10km": 'node["public_transport"="platform"]',
+# metric key -> one or more Overpass selectors. Several selectors are combined as a
+# union. Order matters: the counts come back in this order.
+FEATURES: dict[str, tuple[str, ...]] = {
+    "parks_10km": ('nwr["leisure"="park"]',),
+    "healthcare_10km": ('nwr["amenity"~"^(hospital|clinic|doctors)$"]',),
+    "schools_10km": ('nwr["amenity"="school"]',),
+    "transit_stops_10km": ('node["highway"="bus_stop"]', 'node["public_transport"="platform"]'),
+    "restaurants_10km": ('nwr["amenity"~"^(restaurant|cafe|fast_food|bar|pub)$"]',),
+    "culture_10km": ('nwr["amenity"~"^(library|theatre|arts_centre|cinema)$"]', 'nwr["tourism"~"^(museum|gallery)$"]'),
+    "universities_10km": ('nwr["amenity"~"^(university|college)$"]',),
 }
 
 
 def build_query(city: City) -> str:
-    """Overpass QL: one 'out count' statement per feature around the city centre."""
+    """Overpass QL: one 'out count' statement per feature around the city centre.
+
+    One selector:   nwr["leisure"="park"](around:...);out count;
+    Several:        (node[...](around:...);node[...](around:...););out count;
+    """
     around = f"(around:{RADIUS_M},{city.latitude},{city.longitude})"
-    statements = "\n".join(f"{selector}{around};out count;" for selector in FEATURES.values())
-    return f"[out:json][timeout:120];\n{statements}"
+    statements = []
+    for selectors in FEATURES.values():
+        parts = [f"{selector}{around};" for selector in selectors]
+        statements.append((parts[0] if len(parts) == 1 else "(" + "".join(parts) + ");") + "out count;")
+    return "[out:json][timeout:180];\n" + "\n".join(statements)
 
 
 def parse_counts(city: City, payload: dict[str, Any], period: str) -> list[dict[str, Any]]:

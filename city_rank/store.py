@@ -101,11 +101,21 @@ class Store:
             return pd.DataFrame(columns=METRIC_COLUMNS)
         return pd.concat(frames, ignore_index=True)
 
-    def cities_missing(self, source: str, slugs: list[str]) -> list[str]:
-        """Which of ``slugs`` have no stored rows at all for this source."""
+    def cities_missing(self, source: str, slugs: list[str], metrics: list[str] | None = None) -> list[str]:
+        """Which of ``slugs`` lack data for this source.
+
+        Without ``metrics``: cities with no stored rows at all.
+        With ``metrics``: cities missing *any* of those metric keys - so when a
+        source gains a new metric, cities fetched before the change are retried.
+        """
         rows = self.load_metrics(source)
-        present = set(rows["city"]) if not rows.empty else set()
-        return [slug for slug in slugs if slug not in present]
+        if rows.empty:
+            return list(slugs)
+        if not metrics:
+            present = set(rows["city"])
+            return [slug for slug in slugs if slug not in present]
+        have = rows.groupby("city")["metric"].agg(set).to_dict()
+        return [slug for slug in slugs if not set(metrics) <= have.get(slug, set())]
 
     def last_fetched(self, source: str) -> datetime | None:
         """When this source last produced data (newest fetched_at), or None."""

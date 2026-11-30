@@ -23,12 +23,18 @@
 <noscript><div class="card"><p>The comparison needs JavaScript. Each city's full details are on its own page, linked from the <a href="{{ root }}/index.html">rankings</a>.</p></div></noscript>
 
 {# ---- Sticky row of city pickers ------------------------------------------- #}
+{# Each picker is a custom dropdown (a "select-only combobox") rather than a
+   <select>, because browsers draw an open <select> list themselves and it can't
+   be given the glass look. compare.js builds the option list and keyboard support. #}
 <div class="compare-head card" id="compare-head">
   <div class="compare-grid">
     {% for i in range(3) %}
     <div class="compare-pick">
-      <label class="visually-hidden" for="pick-{{ i }}">City {{ i + 1 }}</label>
-      <select id="pick-{{ i }}" class="city-select" data-column="{{ i }}"></select>
+      <div id="pick-{{ i }}" class="city-select" role="combobox" tabindex="0" aria-label="City {{ i + 1 }}"
+           aria-haspopup="listbox" aria-expanded="false" aria-controls="pick-{{ i }}-list">
+        <span class="picker-value"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
       <div class="pick-meta" id="meta-{{ i }}"></div>
     </div>
     {% endfor %}

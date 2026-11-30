@@ -12,7 +12,7 @@
   <div class="kicker">Canada · {{ total_cities }} cities · the GTA city by city</div>
   <h1>{{ site_title }}</h1>
   <p class="lede">Which Canadian city offers the best living standards? Canada's largest metro areas, with Toronto split
-    into its ten biggest GTA cities, are each scored on
+    into its biggest GTA cities (plus Scarborough), are each scored on
     safety, jobs, housing cost, climate, air quality, traffic and amenities using public data that
     refreshes automatically. Set your own priorities below.</p>
 </header>
@@ -22,9 +22,17 @@
   <div class="card-head">
     <div>
       <h2 id="weights-title">Your priorities</h2>
-      <p class="muted small">Drag to change how much each category counts. The ranking updates instantly.</p>
+      <p class="muted small">Pick a preset, or drag the sliders to set how much each category counts. The ranking updates instantly.</p>
     </div>
-    <button type="button" id="reset-weights">Reset to defaults</button>
+  </div>
+  {# One-click presets (catalog.PRESETS). "Balanced" is the default and doubles as reset. #}
+  <div class="presets" role="group" aria-label="Weight presets">
+    {% for p in presets %}
+    <button type="button" class="preset" data-preset="{{ p.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" title="{{ p.description }}">
+      <span class="preset-label">{{ p.label }}</span>
+      <span class="preset-note">{{ p.description }}</span>
+    </button>
+    {% endfor %}
   </div>
   <div class="weights">
     {% for c in categories %}
@@ -41,7 +49,7 @@
 <section class="card" aria-labelledby="rank-title">
   <div class="card-head">
     <h2 id="rank-title">Rankings</h2>
-    <span class="muted small" id="weights-state">Default weights</span>
+    <span class="muted small" id="weights-state">Balanced weights</span>
     {# rankings.js keeps this link pointing at the current top 3 (it follows the sliders). #}
     <a class="nav-link" id="compare-top" href="compare.html#{{ rows[:3]|map(attribute="slug")|join(",") }}">Compare the top 3 side by side →</a>
   </div>
@@ -86,11 +94,15 @@
     <li><strong>Category scores.</strong> Each category is the average of its metric scores.</li>
     <li><strong>Overall score.</strong> A weighted average of category scores using your priorities. If a city has no data for a category, the other categories are re-weighted for that city.</li>
   </ol>
-  <p><strong>GTA cities.</strong> Toronto, Mississauga, Brampton, Markham, Vaughan, Oakville, Richmond Hill, Milton, Ajax and
-    Pickering are ranked separately. Each has its own weather, air quality, amenities, traffic and population figures, and
+  <p><strong>GTA cities.</strong> Toronto, Scarborough, Mississauga, Brampton, Markham, Vaughan, Oakville, Richmond Hill, Milton,
+    Ajax and Pickering are ranked separately. Scarborough has been part of the City of Toronto since 1998, so it shares
+    Toronto's police figures and has no separate population estimate. Each has its own weather, air quality, amenities, traffic and population figures, and
     the crime index of its police service (several cities share one: Peel, York, Halton or Durham Regional Police).
     Jobs and rent are only published for the whole Toronto metro area, so those values are the same for all ten and
     are labelled “Toronto metro”. Oshawa's safety score uses Durham Regional Police.</p>
+  <p><strong>Presets.</strong> “Balanced” is the default ranking. “Big-city life” puts amenities and jobs first;
+    “Quiet &amp; affordable” favours low rent, low crime and light traffic. Population growth is shown on city pages
+    but not scored: it mostly rewarded fast-growing suburbs rather than better places to live.</p>
   <div class="table-scroll">
     <table>
       <thead><tr><th scope="col">Category</th><th scope="col">What it measures</th><th scope="col">Metrics</th></tr></thead>
@@ -129,6 +141,6 @@
 
 {% block scripts %}
 {# Page data for rankings.js: categories with default weights + each city's category scores. #}
-<script id="rank-data" type="application/json">{{ {"categories": categories, "rows": rows}|tojson }}</script>
+<script id="rank-data" type="application/json">{{ {"categories": categories, "rows": rows, "presets": presets}|tojson }}</script>
 <script src="{{ root }}/assets/rankings.js"></script>
 {% endblock %}

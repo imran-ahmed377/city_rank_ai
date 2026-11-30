@@ -14,11 +14,11 @@ The ranking must be:
 
 ## 2. Cities in scope
 
-29 places, defined in `city_rank/cities.py`: the 20 largest census metropolitan
+30 places, defined in `city_rank/cities.py`: the 20 largest census metropolitan
 areas (CMAs) by 2021 Census population, with the Toronto CMA split into its ten
-largest municipalities (since 2026-11-04).
+largest municipalities (since 2026-11-04) plus Scarborough (since 2026-11-30).
 
-- **GTA municipalities (10):** Toronto, Mississauga, Brampton, Markham, Vaughan, Oakville, Richmond Hill, Milton, Ajax, Pickering.
+- **GTA (11):** Toronto, Scarborough, Mississauga, Brampton, Markham, Vaughan, Oakville, Richmond Hill, Milton, Ajax, Pickering.
 - **Other metro areas (19):** Montréal, Vancouver, Ottawa–Gatineau, Calgary, Edmonton, Québec, Winnipeg, Hamilton, Kitchener–Cambridge–Waterloo, London, Halifax, St. Catharines–Niagara, Windsor, Oshawa, Victoria, Saskatoon, Regina, Sherbrooke, Kelowna.
 
 Each city has two location roles:
@@ -35,27 +35,33 @@ Each city has two location roles:
 | Crime | Its police service (StatCan 35-10-0188-01): Toronto Police; Peel (Mississauga, Brampton); York (Markham, Vaughan, Richmond Hill); Halton (Oakville, Milton); Durham (Ajax, Pickering) |
 | Jobs, rent | The whole Toronto CMA. StatCan publishes these only per CMA (Milton's own rent series exists but is empty). Shown with the note "Toronto metro". |
 
+**Scarborough** has been part of the City of Toronto since the 1998 amalgamation, so
+StatCan publishes no figures for it on its own, and "Toronto" (the whole City of
+Toronto) already includes it. It gets its own location-based data (point:
+Scarborough Town Centre), the Toronto Police Service crime index, Toronto-metro
+jobs and rent, and no population figure (`population.NOT_PUBLISHED`).
+
 Cities that share a value tie on that metric. History note: before 2026-11-04, the
 `toronto` slug meant the whole Toronto CMA, ranked out of 20, so Toronto's rank
 history changes meaning on that date.
 
 ## 3. Categories, metrics and sources
 
-Default weights are importance levels from 0 to 10. The percentage is each weight's share of the default total of 20.
+Default weights are importance levels from 0 to 10. The percentage is each weight's share of the default total of 23. (Changed on 2026-11-30: Amenities went from 1 to 4, because at 5% big cities' main advantage barely counted and the ranking favoured small places.)
 
 | Category | Default weight | Metric (direction) | Source | Source refresh | Our refresh |
 |---|---|---|---|---|---|
-| Safety | 4 (20%) | Crime Severity Index (↓), Violent CSI (↓) | StatCan 35-10-0026-01 (CMAs), 35-10-0188-01 (Ontario police services) | yearly | weekly check |
-| Jobs & economy | 4 (20%) | Unemployment rate (↓), Employment rate (↑), Population growth (↑) | StatCan 14-10-0459-01, 17-10-0148-01, 17-10-0155-01 | monthly / yearly | daily / weekly |
-| Housing cost | 4 (20%) | Average 2-bedroom rent (↓), Rent change % per year (↓) | CMHC via StatCan 34-10-0133-01 | yearly (October survey) | weekly check |
-| Climate | 3 (15%) | Days below −20 °C (↓), Days above 30 °C (↓), Snowfall (↓), Wet days ≥1 mm (↓), Sunshine hours (↑) | Open-Meteo archive, past 365 days | daily | every 12 h |
-| Air quality | 2 (10%) | PM2.5 90-day mean (↓) | Open-Meteo Air Quality API | hourly | every 6 h |
-| Traffic | 2 (10%) | Rush-hour congestion %, 30-day mean (↓) | TomTom Traffic Flow API (free key) | live | every run (hourly) |
-| Amenities | 1 (5%) | Parks, hospitals/clinics, schools, transit stops within 10 km of downtown (↑) | OpenStreetMap via Overpass | live | weekly |
+| Safety | 4 (17%) | Crime Severity Index (↓), Violent CSI (↓) | StatCan 35-10-0026-01 (CMAs), 35-10-0188-01 (Ontario police services) | yearly | weekly check |
+| Jobs & economy | 4 (17%) | Unemployment rate (↓), Employment rate (↑) | StatCan 14-10-0459-01 | monthly | daily |
+| Housing cost | 4 (17%) | Average 2-bedroom rent (↓), Rent change % per year (↓) | CMHC via StatCan 34-10-0133-01 | yearly (October survey) | weekly check |
+| Climate | 3 (13%) | Days below −20 °C (↓), Days above 30 °C (↓), Snowfall (↓), Wet days ≥1 mm (↓), Sunshine hours (↑) | Open-Meteo archive, past 365 days | daily | every 12 h |
+| Air quality | 2 (9%) | PM2.5 90-day mean (↓) | Open-Meteo Air Quality API | hourly | every 6 h |
+| Traffic | 2 (9%) | Rush-hour congestion %, 30-day mean (↓) | TomTom Traffic Flow API (free key) | live | every run (hourly) |
+| Amenities | 4 (17%) | Within 10 km of downtown (↑): parks; hospitals/clinics; schools; transit stops (bus stops + platforms); restaurants, cafés, bars; culture (libraries, museums, galleries, theatres, arts centres, cinemas); universities and colleges | OpenStreetMap via Overpass | live | weekly (spread over 2–3 runs) |
 
 **Info-only metrics** are shown on city pages but not scored:
 
-- Population
+- Population, and population growth (StatCan 17-10-0148-01 / 17-10-0155-01). Growth was scored under Jobs & economy until 2026-11-30; it was dropped because it mostly rewarded fast-growing suburbs.
 - Average temperature
 - Current US AQI
 - Current temperature, humidity, wind, precipitation and conditions
@@ -73,7 +79,7 @@ Default weights are importance levels from 0 to 10. The percentage is each weigh
 - **Excluded readings:** closed roads and readings with TomTom confidence below 0.5.
 - **The metric:** the mean of all valid readings over the last 30 days.
 - **History:** every raw reading is kept permanently (no pruning). City pages summarise the whole history by the city's *local* date and weekday, split into morning and evening rush.
-- **Budget:** at most about 1,570 requests a day (29 cities × 6 rush-hour runs × 9 points), against TomTom's free limit of 2,500. The 2,200 cap is a hard stop below the limit.
+- **Budget:** at most about 1,620 requests a day (30 cities × 6 rush-hour runs × 9 points), against TomTom's free limit of 2,500. The 2,200 cap is a hard stop below the limit.
 
 ## 4. Scoring
 
@@ -128,8 +134,8 @@ data/
 
 The entry point is `python -m city_rank`. For each source:
 
-1. **Fresh and complete** (data younger than its refresh interval, every city present): skip. State `cached`.
-2. **Fresh but some cities have no data:** fetch only those cities. State `cached`, or `updated` if new rows arrived.
+1. **Fresh and complete** (data younger than its refresh interval, every city has every metric the catalog expects from that source): skip. State `cached`.
+2. **Fresh but some cities lack data** (no rows, or a metric missing, e.g. one added to the catalog later): fetch only those cities. State `cached`, or `updated` if new rows arrived.
 3. **Otherwise:** fetch all cities. State `updated`, `empty` or `failed`.
 4. **Failures:** if one city fails, the error is logged and the other cities continue. If every city fails, or the source raises an error, the state is `failed` and the stored data is kept.
 
@@ -164,7 +170,8 @@ Environment variables:
 The site is static, generated with Jinja2 into `docs/`, and served by GitHub Pages.
 
 **`index.html`**
-- Priority sliders (0–10 per category). Visitors' settings are saved in the browser's localStorage. There is a reset button.
+- Weight presets: one-click buttons that set all sliders: **Balanced** (the default ranking), **Big-city life** (amenities 10, jobs 7, safety 4, rent/climate/air 2, traffic 1) and **Quiet & affordable** (safety 8, rent 8, traffic 6, air 5, climate 3, jobs 3, amenities 1). Defined in `catalog.PRESETS`. The active preset is shown as a pressed button with a check mark; any other combination is shown as "Custom weights".
+- Priority sliders (0–10 per category). Visitors' settings are saved in the browser's localStorage under `city-rank-weights-v2`. The key changed with the 2026-11-30 default weights, so old saved weights are ignored.
 - Rankings table: rank, city, overall score bar, and the 7 category scores. It is rendered server-side with the default weights, and JavaScript re-sorts it when sliders move.
 - A methodology section.
 - A data-sources table showing each source's state on the last run.
@@ -178,7 +185,7 @@ The site is static, generated with Jinja2 into `docs/`, and served by GitHub Pag
 - A monthly climate table and a table of every metric, with value, score, period and source.
 
 **`compare.html`**
-- Three city pickers side by side, sticky at the top while scrolling (Apple-style "compare models" layout). The selection is kept in the URL hash (`#toronto,calgary,halifax`), so a comparison can be bookmarked or shared. Picking a city that is already shown swaps the two columns.
+- Three city pickers side by side, sticky at the top while scrolling (Apple-style "compare models" layout). The selection is kept in the URL hash (`#toronto,calgary,halifax`), so a comparison can be bookmarked or shared. Picking a city that is already shown swaps the two columns. The pickers are custom glass dropdowns (not native `<select>`s, whose open list can't be styled), with full keyboard support: arrows, Home/End, Enter, Escape and type-to-jump.
 - Defaults: cities from the URL hash, filled up with the top-ranked cities.
 - Sections, each a row-per-measure grid with one column per city: overview (rank, score, population), category scores, right now, 7-day forecast, climate (monthly charts plus key numbers), rank over time, rush-hour traffic (30-day value plus weekday chart), and every metric grouped by category.
 - "Best" marks the strongest of the three on each scored measure (only when at least two cities have data and the values differ).

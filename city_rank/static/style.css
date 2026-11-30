@@ -156,10 +156,10 @@ p { margin: 0.4rem 0; }
   margin-top: 1rem;
 }
 
-/* ---- Frosted glass: cards, stand-alone tiles and the theme button ----------- */
+/* ---- Frosted glass: cards, stand-alone tiles, the theme button, dropdown lists */
 /* A translucent fill blurs whatever scrolls behind it (mostly the skyline);
    saturate() keeps the blurred colours from going muddy. */
-.card, .tile, .theme-toggle {
+.card, .tile, .theme-toggle, .picker-pop {
   position: relative;
   background: var(--glass);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
@@ -170,7 +170,7 @@ p { margin: 0.4rem 0; }
 /* The bright rim: a 1px gradient ring, strongest at the top-left and
    bottom-right corners like light catching curved glass. The mask cuts out the
    middle so only the edge shows. */
-.card::before, .tile::before, .theme-toggle::before {
+.card::before, .tile::before, .theme-toggle::before, .picker-pop::before {
   content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
   background: linear-gradient(135deg, var(--glass-rim), transparent 35%, transparent 65%, var(--glass-rim));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -187,10 +187,10 @@ p { margin: 0.4rem 0; }
 }
 /* Solid cards when the browser can't blur, or the visitor asked for less transparency. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .card, .tile, .theme-toggle { background: var(--surface); }
+  .card, .tile, .theme-toggle, .picker-pop { background: var(--surface); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .card, .tile, .theme-toggle { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .card, .tile, .theme-toggle, .picker-pop { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 0.6rem; }
 
@@ -292,16 +292,39 @@ footer { margin-top: 2rem; color: var(--ink-2); font-size: 0.85rem; }
 /* Sticky picker row: stays at the top while scrolling so you always know which column is which. */
 .compare-head { position: sticky; top: 0.5rem; z-index: 5; padding-block: 0.75rem; }
 .compare-pick { min-width: 0; }
+
+/* City picker: the closed box (a custom dropdown built by compare.js) */
 .city-select {
-  width: 100%; font: inherit; font-weight: 600; color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+  width: 100%; font-weight: 600; color: var(--ink); user-select: none;
   padding: 0.45rem 0.6rem; border-radius: 12px;
   border: 1px solid var(--axis); background: var(--glass-inner); cursor: pointer;
 }
-/* The open list is drawn by the browser, which can't show the translucent glass
-   fill and falls back to white while the text stays white in dark mode. Give the
-   options a solid themed background so they are readable in both themes. */
-.city-select option { background: var(--surface); color: var(--ink); font-weight: 400; }
-.city-select option:checked { background: var(--track); font-weight: 600; }
+.city-select:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.city-select .picker-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; white-space-collapse: preserve; }
+.city-select svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+.city-select[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* The open list: a glass panel attached to <body> (see createPicker in compare.js).
+   It comes after the shared glass rules so position: fixed wins over relative, and
+   blurs a little harder than cards because it sits on top of busy content. */
+.picker-pop {
+  position: fixed; z-index: 50; padding: 6px; border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);   /* a bit more solid than cards: text sits under it */
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: 0 18px 40px -12px var(--glass-shadow);
+}
+.picker-pop[hidden] { display: none; }
+.picker-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--axis) transparent; }
+.picker-list li {
+  display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: baseline; gap: 0.3rem;
+  padding: 0.45rem 0.6rem; border-radius: 10px; cursor: pointer;
+}
+.picker-rank { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.picker-list li.is-active { background: color-mix(in srgb, var(--series-1) 18%, transparent); }
+.picker-list li[aria-selected="true"] { font-weight: 600; }
+.picker-list li[aria-selected="true"]::after { content: "✓"; color: var(--series-1); }   /* the city shown now */
 .pick-meta { margin-top: 0.45rem; }
 .pick-name { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
 
@@ -316,3 +339,15 @@ footer { margin-top: 2rem; color: var(--ink-2); font-size: 0.85rem; }
   .compare-head .muted.small { display: none; }    /* keep the sticky bar short on phones */
   .mini-chart { min-height: 180px; }
 }
+
+/* ---- Weight presets (one-click slider settings) ------------------------------- */
+.presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+.preset {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; text-align: left;
+  padding: 0.6rem 0.8rem; border-radius: 14px; background: var(--glass-inner);
+}
+.preset-label { font-weight: 700; }
+.preset-note { color: var(--ink-2); font-size: 0.8rem; }
+/* The active preset: a solid ring in the series colour plus a check mark (not colour alone). */
+.preset[aria-pressed="true"] { border-color: var(--series-1); box-shadow: inset 0 0 0 1px var(--series-1); }
+.preset[aria-pressed="true"] .preset-label::after { content: " ✓"; color: var(--series-1); }

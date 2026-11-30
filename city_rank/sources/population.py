@@ -71,6 +71,11 @@ CSD_GEO_IDS: dict[str, int] = {
 # For scripts/check_statcan_ids.py: every (table, slug -> member ID) mapping in this module.
 STATCAN_TABLES = [(PRODUCT_ID, GEO_IDS), (CSD_PRODUCT_ID, CSD_GEO_IDS)]
 
+# Places StatCan publishes no population estimate for. Scarborough has been part of
+# the City of Toronto since 1998, so it is not a census subdivision of its own.
+# Population is info-only (not scored), so this does not affect the ranking.
+NOT_PUBLISHED = frozenset({"scarborough"})
+
 
 def to_rows(series: dict[str, list[statcan.DataPoint]]) -> list[dict[str, Any]]:
     """Two yearly points per city -> population (latest) and growth % rows."""

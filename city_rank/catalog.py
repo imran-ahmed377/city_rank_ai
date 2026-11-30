@@ -4,6 +4,7 @@ This is the single place to change *what* is ranked:
 
 * CATEGORIES - the ranking pillars (Safety, Housing cost, ...) and their default
   importance (0-10). The dashboard sliders start at these values.
+* PRESETS    - one-click weight sets on the rankings page ("Big-city life", ...).
 * METRICS    - each individual measurement. A metric with a ``category`` is
   ranked; a metric whose category is None is "info only" (shown on the city
   page but not scored, e.g. current temperature or raw population).
@@ -52,16 +53,18 @@ class Metric:
 
 
 # --- Categories --------------------------------------------------------------
-# Default weights sum to 20; as percentages that is
-# climate 15%, air 10%, safety 20%, economy 20%, housing 20%, traffic 10%, amenities 5%.
+# Default weights sum to 23; as percentages that is
+# safety, economy, housing and amenities 17% each; climate 13%; air and traffic 9% each.
+# Amenities was raised from 1 to 4 on 2026-11-30: at 5% it barely counted, so the
+# ranking was biased towards small places (big cities' main advantage is amenities).
 CATEGORIES: tuple[Category, ...] = (
     Category("safety", "Safety", 4, "Police-reported crime, weighted by seriousness."),
-    Category("economy", "Jobs & economy", 4, "Labour market strength and population growth."),
+    Category("economy", "Jobs & economy", 4, "Labour market strength: unemployment and employment rates."),
     Category("housing", "Housing cost", 4, "Average rent and how fast it is rising."),
     Category("climate", "Climate", 3, "Extreme cold/heat, snow, wet days and sunshine over the past year."),
     Category("air", "Air quality", 2, "Fine-particle (PM2.5) pollution over the past 90 days."),
     Category("traffic", "Traffic", 2, "Rush-hour road congestion measured by TomTom."),
-    Category("amenities", "Amenities", 1, "Parks, healthcare, schools and transit stops near downtown."),
+    Category("amenities", "Amenities", 4, "Parks, healthcare, schools, transit, restaurants, culture and universities near downtown."),
 )
 
 CATEGORIES_BY_KEY: dict[str, Category] = {c.key: c for c in CATEGORIES}
@@ -80,8 +83,9 @@ METRICS: tuple[Metric, ...] = (
            "Share of the labour force without a job (3-month moving average, seasonally adjusted).", 1),
     Metric("employment_rate", "Employment rate", "%", "economy", True, "jobs",
            "Share of people aged 15+ who are employed.", 1),
-    Metric("population_growth_pct", "Population growth", "% / yr", "economy", True, "population",
-           "Change in population over the latest year; a sign of economic pull.", 2),
+    # Info only since 2026-11-30: growth mostly rewarded fast-growing suburbs, not jobs.
+    Metric("population_growth_pct", "Population growth", "% / yr", None, None, "population",
+           "Change in population over the latest year.", 2),
     Metric("population", "Population", "people", None, None, "population",
            "Metro-area population estimate (July 1).", 0),
 
@@ -125,7 +129,13 @@ METRICS: tuple[Metric, ...] = (
     Metric("schools_10km", "Schools", "count", "amenities", True, "amenities",
            "Schools within 10 km of downtown.", 0),
     Metric("transit_stops_10km", "Transit stops", "count", "amenities", True, "amenities",
-           "Public-transport stops/platforms within 10 km of downtown.", 0),
+           "Bus stops and transit platforms within 10 km of downtown.", 0),
+    Metric("restaurants_10km", "Restaurants & cafés", "count", "amenities", True, "amenities",
+           "Restaurants, cafés, bars and pubs within 10 km of downtown.", 0),
+    Metric("culture_10km", "Culture", "count", "amenities", True, "amenities",
+           "Libraries, museums, galleries, theatres, arts centres and cinemas within 10 km of downtown.", 0),
+    Metric("universities_10km", "Universities & colleges", "count", "amenities", True, "amenities",
+           "University and college sites within 10 km of downtown.", 0),
 
     # Current weather (Open-Meteo forecast API) - info only, refreshed every run
     Metric("current_temp_c", "Temperature now", "°C", None, None, "weather", "Current air temperature.", 1),
@@ -146,6 +156,27 @@ def ranked_metrics() -> list[Metric]:
 def metrics_in_category(category_key: str) -> list[Metric]:
     """Ranked metrics belonging to one category, in catalog order."""
     return [m for m in METRICS if m.category == category_key]
+
+
+@dataclass(frozen=True)
+class Preset:
+    """A named set of category weights offered as a one-click button on the rankings page."""
+
+    key: str
+    label: str
+    description: str
+    weights: dict[str, int]
+
+
+# One-click weight presets above the sliders. "balanced" is the default ranking.
+PRESETS: tuple[Preset, ...] = (
+    Preset("balanced", "Balanced", "The default: every part of daily life counts.",
+           {c.key: c.default_weight for c in CATEGORIES}),
+    Preset("big-city", "Big-city life", "Amenities and jobs first; traffic and rent matter less.",
+           {"safety": 4, "economy": 7, "housing": 2, "climate": 2, "air": 2, "traffic": 1, "amenities": 10}),
+    Preset("quiet", "Quiet & affordable", "Low rent, low crime and light traffic first.",
+           {"safety": 8, "economy": 3, "housing": 8, "climate": 3, "air": 5, "traffic": 6, "amenities": 1}),
+)
 
 
 def default_weights() -> dict[str, float]:

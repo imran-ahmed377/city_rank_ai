@@ -1,4 +1,6 @@
-/* Rankings page interactivity: re-score cities when the priority sliders move.
+/* Rankings page interactivity: re-score cities when the priority sliders move,
+ * and one-click presets ("Balanced", "Big-city life", "Quiet & affordable") that
+ * set all sliders at once (defined in catalog.PRESETS).
  *
  * The overall-score formula here MUST match score_overall() in
  * city_rank/scoring.py: a weighted average of the category scores the city
@@ -14,7 +16,11 @@
   const tbody = document.querySelector("#rank-table tbody");
   const sliders = Array.from(document.querySelectorAll("input[data-category]"));
   const stateLabel = document.getElementById("weights-state");
-  const STORAGE_KEY = "city-rank-weights";
+  const presets = data.presets;                            // [{key, label, weights}, ...]
+  const presetButtons = Array.from(document.querySelectorAll("button[data-preset]"));
+  // "v2": the default weights changed on 2026-11-30 (amenities 1 -> 4). A new key
+  // makes returning visitors start from the new defaults instead of old saved ones.
+  const STORAGE_KEY = "city-rank-weights-v2";
 
   // ---- Weighted average with per-city re-normalisation -----------------------
   function overallScore(scores, weights) {
@@ -35,8 +41,14 @@
     return Object.fromEntries(sliders.map((s) => [s.dataset.category, Number(s.value)]));
   }
 
-  function isDefault(weights) {
-    return categories.every((c) => weights[c.key] === c.default_weight);
+  // The preset whose weights match exactly, or null for custom weights.
+  function matchingPreset(weights) {
+    return presets.find((p) => categories.every((c) => weights[c.key] === p.weights[c.key])) || null;
+  }
+
+  // Move every slider to a preset's weights.
+  function applyPreset(preset) {
+    for (const c of categories) document.getElementById("w-" + c.key).value = preset.weights[c.key];
   }
 
   // ---- Update the "x% of score" labels next to each slider -------------------
@@ -52,7 +64,10 @@
   function render() {
     const weights = currentWeights();
     updateShareLabels(weights);
-    stateLabel.textContent = isDefault(weights) ? "Default weights" : "Custom weights";
+    // Show which preset is active (pressed button + label), or "Custom weights".
+    const active = matchingPreset(weights);
+    stateLabel.textContent = active ? active.label + " weights" : "Custom weights";
+    presetButtons.forEach((b) => b.setAttribute("aria-pressed", String(!!active && b.dataset.preset === active.key)));
 
     // Compute each row's new overall score.
     const rows = Array.from(tbody.querySelectorAll("tr")).map((tr) => ({
@@ -87,10 +102,10 @@
   } catch (e) { /* ignore unreadable storage */ }
 
   sliders.forEach((s) => s.addEventListener("input", render));
-  document.getElementById("reset-weights").addEventListener("click", () => {
-    for (const c of categories) document.getElementById("w-" + c.key).value = c.default_weight;
+  presetButtons.forEach((button) => button.addEventListener("click", () => {
+    applyPreset(presets.find((p) => p.key === button.dataset.preset));
     render();
-  });
+  }));
 
   render();
 })();

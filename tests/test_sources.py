@@ -57,18 +57,23 @@ def test_pct_change():
 @pytest.mark.parametrize("module", [crime, jobs, population, housing])
 def test_statcan_tables_cover_every_city_exactly_once(module):
     # Across a module's tables, every configured city has exactly one StatCan member.
+    # (Places StatCan doesn't publish, e.g. Scarborough's population, are listed in NOT_PUBLISHED.)
     seen: list[str] = []
     for _, geo_ids in module.STATCAN_TABLES:
         assert set(geo_ids) <= set(CITIES_BY_SLUG)
         seen += list(geo_ids)
-    assert sorted(seen) == sorted(CITIES_BY_SLUG)
+    unavailable = getattr(module, "NOT_PUBLISHED", frozenset())
+    assert not set(seen) & unavailable
+    assert sorted(seen + list(unavailable)) == sorted(CITIES_BY_SLUG)
 
 
 def test_gta_cities_share_toronto_metro_jobs_and_rent_but_not_population():
     from city_rank.cities import GTA_SLUGS, metro_period
     assert {jobs.GEO_IDS[s] for s in GTA_SLUGS} == {26}            # Toronto CMA
     assert {housing.GEO_IDS[s] for s in GTA_SLUGS} == {125}         # Toronto CMA
-    assert len({population.CSD_GEO_IDS[s] for s in GTA_SLUGS}) == len(GTA_SLUGS)  # each its own
+    municipalities = GTA_SLUGS - population.NOT_PUBLISHED                  # all but Scarborough
+    assert len({population.CSD_GEO_IDS[s] for s in municipalities}) == len(municipalities)  # each its own
+    assert crime.POLICE_SERVICES["scarborough"] == crime.POLICE_SERVICES["toronto"]
     assert metro_period("brampton", "2026-09") == "2026-09 · Toronto metro"
     assert metro_period("calgary", "2026-09") == "2026-09"
 
@@ -133,9 +138,12 @@ def test_air_quality_ignores_forecast_hours():
 def test_amenities_query_and_parse():
     query = amenities.build_query(TORONTO)
     assert query.count("out count;") == len(amenities.FEATURES)
-    payload = {"elements": [{"type": "count", "tags": {"total": str(n)}} for n in (5, 6, 7, 8)]}
+    counts = list(range(5, 5 + len(amenities.FEATURES)))
+    payload = {"elements": [{"type": "count", "tags": {"total": str(n)}} for n in counts]}
     rows = amenities.parse_counts(TORONTO, payload, "2026-10-14")
-    assert [r["value"] for r in rows] == [5, 6, 7, 8]
+    assert [r["value"] for r in rows] == counts
+    # Bus stops are counted in a union with transit platforms (both OSM tagging styles).
+    assert '(node["highway"="bus_stop"]' in query
     with pytest.raises(ValueError):
         amenities.parse_counts(TORONTO, {"elements": []}, "x")
 
@@ -188,7 +196,7 @@ def test_every_catalog_metric_has_a_registered_source():
 
 
 def test_city_slugs_are_unique():
-    assert len({c.slug for c in CITIES}) == len(CITIES) == 29
+    assert len({c.slug for c in CITIES}) == len(CITIES) == 30
 
 
 # --------------------------------------------------------------------------- Traffic history (local time)
@@ -260,3 +268,20 @@ def test_traffic_guards_skip_recent_cities_and_respect_daily_cap():
     calls.clear()
     assert traffic.take_samples(FakeSession(), "key", cities, now, force=False, history=full).empty
     assert calls == []
+
+
+# --------------------------------------------------------------------------- Catalog decisions (2026-11-30)
+def test_presets_cover_every_category_and_balanced_is_the_default():
+    from city_rank.catalog import CATEGORIES, PRESETS, default_weights
+    keys = {c.key for c in CATEGORIES}
+    for preset in PRESETS:
+        assert set(preset.weights) == keys
+        assert all(0 <= w <= 10 for w in preset.weights.values())
+    assert PRESETS[0].key == "balanced"
+    assert {k: float(v) for k, v in PRESETS[0].weights.items()} == default_weights()
+
+
+def test_amenities_weigh_as_much_as_safety_and_growth_is_not_scored():
+    from city_rank.catalog import CATEGORIES_BY_KEY, METRICS_BY_KEY
+    assert CATEGORIES_BY_KEY["amenities"].default_weight == CATEGORIES_BY_KEY["safety"].default_weight
+    assert METRICS_BY_KEY["population_growth_pct"].category is None

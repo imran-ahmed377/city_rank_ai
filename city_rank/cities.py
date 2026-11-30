@@ -1,5 +1,5 @@
 """The list of places we rank: Canada's 20 largest metro areas, with Toronto split
-into its 10 largest municipalities (the GTA) - 29 places in total.
+into its 10 largest municipalities (the GTA) plus Scarborough - 30 places in total.
 
 A "census metropolitan area" (CMA) is Statistics Canada's definition of a city
 plus its commuter belt. Most of our statistics (crime, jobs, population, rent)
@@ -14,6 +14,12 @@ local level StatCan publishes:
     crime       -> its police service (Toronto, Peel, York, Halton, Durham)
     jobs, rent  -> the whole Toronto CMA (shared, labelled "Toronto metro")
     weather, air, amenities, traffic -> the municipality's own location
+
+Scarborough is a special case: it has been part of the City of Toronto since the
+1998 amalgamation, so StatCan publishes no population or crime figures for it. It
+gets its own location-based data (weather, air, amenities, traffic), the Toronto
+Police Service crime index, Toronto-metro jobs and rent, and no population figure.
+Note that "Toronto" (the whole City of Toronto) also includes Scarborough.
 
 Order = population rank from the 2021 Census (GTA cities in place of Toronto).
 """
@@ -47,6 +53,8 @@ class City:
 CITIES: tuple[City, ...] = (
     # --- Greater Toronto Area: municipalities of the Toronto CMA -------------------
     City("toronto", "Toronto", "Toronto", "ON", 43.6532, -79.3832, "America/Toronto"),
+    # Scarborough (part of the City of Toronto); point = Scarborough Town Centre.
+    City("scarborough", "Scarborough", "Toronto", "ON", 43.7764, -79.2318, "America/Toronto"),
     City("mississauga", "Mississauga", "Toronto", "ON", 43.5890, -79.6441, "America/Toronto"),
     City("brampton", "Brampton", "Toronto", "ON", 43.6853, -79.7599, "America/Toronto"),
     City("markham", "Markham", "Toronto", "ON", 43.8564, -79.3375, "America/Toronto"),
@@ -84,7 +92,7 @@ CITIES_BY_SLUG: dict[str, City] = {city.slug: city for city in CITIES}
 # The GTA municipalities (all inside the Toronto CMA). Sources use this to know
 # when a value is shared Toronto-metro data rather than the city's own.
 GTA_SLUGS: frozenset[str] = frozenset(
-    ("toronto", "mississauga", "brampton", "markham", "vaughan", "oakville",
+    ("toronto", "scarborough", "mississauga", "brampton", "markham", "vaughan", "oakville",
      "richmond-hill", "milton", "ajax", "pickering")
 )
 TORONTO_METRO_NOTE = "Toronto metro"   # appended to the period of shared values
