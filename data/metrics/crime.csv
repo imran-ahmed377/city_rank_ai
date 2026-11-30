@@ -41,6 +41,8 @@ richmond-hill,crime_severity_index,50.28,2025 · York Regional Police,crime,2026
 richmond-hill,violent_crime_severity_index,63.17,2025 · York Regional Police,crime,2026-11-26T12:54:35Z
 saskatoon,crime_severity_index,98.87,2025,crime,2026-11-26T12:54:35Z
 saskatoon,violent_crime_severity_index,130.64,2025,crime,2026-11-26T12:54:35Z
+scarborough,crime_severity_index,59.98,2025 · Toronto Police Service,crime,2026-11-30T16:54:46Z
+scarborough,violent_crime_severity_index,81.11,2025 · Toronto Police Service,crime,2026-11-30T16:54:46Z
 sherbrooke,crime_severity_index,50.25,2025,crime,2026-11-26T12:54:35Z
 sherbrooke,violent_crime_severity_index,77.85,2025,crime,2026-11-26T12:54:35Z
 st-catharines-niagara,crime_severity_index,53.84,2025,crime,2026-11-26T12:54:35Z
