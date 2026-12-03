@@ -1,61 +1,61 @@
 city,metric,value,period,source,fetched_at
-ajax,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-ajax,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-brampton,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-brampton,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-calgary,employment_rate,66.7,2026-10,jobs,2026-12-02T04:44:31Z
-calgary,unemployment_rate,6.6,2026-10,jobs,2026-12-02T04:44:31Z
-edmonton,employment_rate,63.8,2026-10,jobs,2026-12-02T04:44:31Z
-edmonton,unemployment_rate,7.1,2026-10,jobs,2026-12-02T04:44:31Z
-halifax,employment_rate,65.0,2026-10,jobs,2026-12-02T04:44:31Z
-halifax,unemployment_rate,5.4,2026-10,jobs,2026-12-02T04:44:31Z
-hamilton,employment_rate,60.7,2026-10,jobs,2026-12-02T04:44:31Z
-hamilton,unemployment_rate,7.6,2026-10,jobs,2026-12-02T04:44:31Z
-kelowna,employment_rate,61.0,2026-10,jobs,2026-12-02T04:44:31Z
-kelowna,unemployment_rate,9.6,2026-10,jobs,2026-12-02T04:44:31Z
-kitchener-waterloo,employment_rate,65.2,2026-10,jobs,2026-12-02T04:44:31Z
-kitchener-waterloo,unemployment_rate,7.1,2026-10,jobs,2026-12-02T04:44:31Z
-london,employment_rate,57.4,2026-10,jobs,2026-12-02T04:44:31Z
-london,unemployment_rate,8.1,2026-10,jobs,2026-12-02T04:44:31Z
-markham,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-markham,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-milton,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-milton,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-mississauga,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-mississauga,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-montreal,employment_rate,62.1,2026-10,jobs,2026-12-02T04:44:31Z
-montreal,unemployment_rate,6.9,2026-10,jobs,2026-12-02T04:44:31Z
-oakville,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-oakville,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-oshawa,employment_rate,61.6,2026-10,jobs,2026-12-02T04:44:31Z
-oshawa,unemployment_rate,8.9,2026-10,jobs,2026-12-02T04:44:31Z
-ottawa,employment_rate,60.7,2026-10,jobs,2026-12-02T04:44:31Z
-ottawa,unemployment_rate,7.1,2026-10,jobs,2026-12-02T04:44:31Z
-pickering,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-pickering,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-quebec-city,employment_rate,63.4,2026-10,jobs,2026-12-02T04:44:31Z
-quebec-city,unemployment_rate,4.5,2026-10,jobs,2026-12-02T04:44:31Z
-regina,employment_rate,65.7,2026-10,jobs,2026-12-02T04:44:31Z
-regina,unemployment_rate,5.9,2026-10,jobs,2026-12-02T04:44:31Z
-richmond-hill,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-richmond-hill,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-saskatoon,employment_rate,64.5,2026-10,jobs,2026-12-02T04:44:31Z
-saskatoon,unemployment_rate,5.9,2026-10,jobs,2026-12-02T04:44:31Z
-scarborough,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-scarborough,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-sherbrooke,employment_rate,59.5,2026-10,jobs,2026-12-02T04:44:31Z
-sherbrooke,unemployment_rate,4.2,2026-10,jobs,2026-12-02T04:44:31Z
-st-catharines-niagara,employment_rate,54.5,2026-10,jobs,2026-12-02T04:44:31Z
-st-catharines-niagara,unemployment_rate,7.1,2026-10,jobs,2026-12-02T04:44:31Z
-toronto,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-toronto,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-vancouver,employment_rate,63.4,2026-10,jobs,2026-12-02T04:44:31Z
-vancouver,unemployment_rate,6.7,2026-10,jobs,2026-12-02T04:44:31Z
-vaughan,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-vaughan,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-02T04:44:31Z
-victoria,employment_rate,61.4,2026-10,jobs,2026-12-02T04:44:31Z
-victoria,unemployment_rate,4.8,2026-10,jobs,2026-12-02T04:44:31Z
-windsor,employment_rate,59.4,2026-10,jobs,2026-12-02T04:44:31Z
-windsor,unemployment_rate,7.5,2026-10,jobs,2026-12-02T04:44:31Z
-winnipeg,employment_rate,64.3,2026-10,jobs,2026-12-02T04:44:31Z
-winnipeg,unemployment_rate,5.0,2026-10,jobs,2026-12-02T04:44:31Z
+ajax,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+ajax,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+brampton,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+brampton,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+calgary,employment_rate,66.7,2026-10,jobs,2026-12-03T05:19:47Z
+calgary,unemployment_rate,6.6,2026-10,jobs,2026-12-03T05:19:47Z
+edmonton,employment_rate,63.8,2026-10,jobs,2026-12-03T05:19:47Z
+edmonton,unemployment_rate,7.1,2026-10,jobs,2026-12-03T05:19:47Z
+halifax,employment_rate,65.0,2026-10,jobs,2026-12-03T05:19:47Z
+halifax,unemployment_rate,5.4,2026-10,jobs,2026-12-03T05:19:47Z
+hamilton,employment_rate,60.7,2026-10,jobs,2026-12-03T05:19:47Z
+hamilton,unemployment_rate,7.6,2026-10,jobs,2026-12-03T05:19:47Z
+kelowna,employment_rate,61.0,2026-10,jobs,2026-12-03T05:19:47Z
+kelowna,unemployment_rate,9.6,2026-10,jobs,2026-12-03T05:19:47Z
+kitchener-waterloo,employment_rate,65.2,2026-10,jobs,2026-12-03T05:19:47Z
+kitchener-waterloo,unemployment_rate,7.1,2026-10,jobs,2026-12-03T05:19:47Z
+london,employment_rate,57.4,2026-10,jobs,2026-12-03T05:19:47Z
+london,unemployment_rate,8.1,2026-10,jobs,2026-12-03T05:19:47Z
+markham,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+markham,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+milton,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+milton,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+mississauga,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+mississauga,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+montreal,employment_rate,62.1,2026-10,jobs,2026-12-03T05:19:47Z
+montreal,unemployment_rate,6.9,2026-10,jobs,2026-12-03T05:19:47Z
+oakville,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+oakville,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+oshawa,employment_rate,61.6,2026-10,jobs,2026-12-03T05:19:47Z
+oshawa,unemployment_rate,8.9,2026-10,jobs,2026-12-03T05:19:47Z
+ottawa,employment_rate,60.7,2026-10,jobs,2026-12-03T05:19:47Z
+ottawa,unemployment_rate,7.1,2026-10,jobs,2026-12-03T05:19:47Z
+pickering,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+pickering,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+quebec-city,employment_rate,63.4,2026-10,jobs,2026-12-03T05:19:47Z
+quebec-city,unemployment_rate,4.5,2026-10,jobs,2026-12-03T05:19:47Z
+regina,employment_rate,65.7,2026-10,jobs,2026-12-03T05:19:47Z
+regina,unemployment_rate,5.9,2026-10,jobs,2026-12-03T05:19:47Z
+richmond-hill,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+richmond-hill,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+saskatoon,employment_rate,64.5,2026-10,jobs,2026-12-03T05:19:47Z
+saskatoon,unemployment_rate,5.9,2026-10,jobs,2026-12-03T05:19:47Z
+scarborough,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+scarborough,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+sherbrooke,employment_rate,59.5,2026-10,jobs,2026-12-03T05:19:47Z
+sherbrooke,unemployment_rate,4.2,2026-10,jobs,2026-12-03T05:19:47Z
+st-catharines-niagara,employment_rate,54.5,2026-10,jobs,2026-12-03T05:19:47Z
+st-catharines-niagara,unemployment_rate,7.1,2026-10,jobs,2026-12-03T05:19:47Z
+toronto,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+toronto,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+vancouver,employment_rate,63.4,2026-10,jobs,2026-12-03T05:19:47Z
+vancouver,unemployment_rate,6.7,2026-10,jobs,2026-12-03T05:19:47Z
+vaughan,employment_rate,62.2,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+vaughan,unemployment_rate,7.1,2026-10 · Toronto metro,jobs,2026-12-03T05:19:47Z
+victoria,employment_rate,61.4,2026-10,jobs,2026-12-03T05:19:47Z
+victoria,unemployment_rate,4.8,2026-10,jobs,2026-12-03T05:19:47Z
+windsor,employment_rate,59.4,2026-10,jobs,2026-12-03T05:19:47Z
+windsor,unemployment_rate,7.5,2026-10,jobs,2026-12-03T05:19:47Z
+winnipeg,employment_rate,64.3,2026-10,jobs,2026-12-03T05:19:47Z
+winnipeg,unemployment_rate,5.0,2026-10,jobs,2026-12-03T05:19:47Z
