@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T06:09:47Z",
+  "generated_at": "2026-12-04T15:07:33Z",
   "sources": [
     {
       "source": "weather",
@@ -8,18 +8,15 @@
       "state": "updated",
       "rows": 150,
       "cities": 30,
-      "fetched_at": "2026-12-04T06:09:47Z",
-      "seconds": 1.5
+      "fetched_at": "2026-12-04T15:07:33Z",
+      "seconds": 1.2
     },
     {
       "source": "climate",
       "title": "Open-Meteo Historical Weather API",
       "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "state": "updated",
-      "rows": 180,
-      "cities": 30,
-      "fetched_at": "2026-12-04T06:09:47Z",
-      "seconds": 10.9
+      "state": "cached",
+      "fetched_at": "2026-12-04T06:09:47Z"
     },
     {
       "source": "air_quality",
@@ -28,8 +25,8 @@
       "state": "updated",
       "rows": 60,
       "cities": 30,
-      "fetched_at": "2026-12-04T06:09:47Z",
-      "seconds": 4.0
+      "fetched_at": "2026-12-04T15:07:33Z",
+      "seconds": 4.3
     },
     {
       "source": "crime",
@@ -42,20 +39,20 @@
       "source": "jobs",
       "title": "Statistics Canada – Labour Force Survey (14-10-0459-01)",
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410045901",
-      "state": "failed",
-      "error": "409 Client Error: Conflict for url: https://www150.statcan.gc.ca/t1/wds/rest/getDataFromCubePidCoordAndLatestNPeriods",
-      "fetched_at": "2026-12-03T05:19:47Z",
-      "seconds": 0.6
+      "state": "updated",
+      "rows": 60,
+      "cities": 30,
+      "fetched_at": "2026-12-04T15:07:33Z",
+      "seconds": 0.8
     },
     {
       "source": "population",
       "title": "Statistics Canada – Population estimates (17-10-0148-01, 17-10-0155-01)",
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
-      "state": "updated",
-      "rows": 58,
-      "cities": 29,
+      "state": "cached",
+      "rows": 0,
       "fetched_at": "2026-12-04T06:09:47Z",
-      "seconds": 0.9
+      "seconds": 0.0
     },
     {
       "source": "housing",
@@ -68,11 +65,8 @@
       "source": "amenities",
       "title": "OpenStreetMap via Overpass API",
       "url": "https://wiki.openstreetmap.org/wiki/Overpass_API",
-      "state": "updated",
-      "rows": 7,
-      "cities": 1,
-      "fetched_at": "2026-12-04T06:09:47Z",
-      "seconds": 60.8
+      "state": "cached",
+      "fetched_at": "2026-12-04T06:09:47Z"
     },
     {
       "source": "traffic",
@@ -81,8 +75,8 @@
       "state": "updated",
       "rows": 58,
       "cities": 29,
-      "fetched_at": "2026-12-04T06:09:47Z",
-      "seconds": 0.1
+      "fetched_at": "2026-12-04T15:07:33Z",
+      "seconds": 2.8
     }
   ]
 }
