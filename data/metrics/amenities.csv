@@ -20,10 +20,13 @@ calgary,restaurants_10km,1981,2026-12-03,amenities,2026-12-03T05:19:47Z
 calgary,schools_10km,267,2026-12-03,amenities,2026-12-03T05:19:47Z
 calgary,transit_stops_10km,3128,2026-12-03,amenities,2026-12-03T05:19:47Z
 calgary,universities_10km,14,2026-12-03,amenities,2026-12-03T05:19:47Z
-edmonton,healthcare_10km,134,2026-11-26,amenities,2026-11-26T12:54:35Z
-edmonton,parks_10km,690,2026-11-26,amenities,2026-11-26T12:54:35Z
-edmonton,schools_10km,289,2026-11-26,amenities,2026-11-26T12:54:35Z
-edmonton,transit_stops_10km,3823,2026-11-26,amenities,2026-11-26T12:54:35Z
+edmonton,culture_10km,96,2026-12-04,amenities,2026-12-04T06:09:47Z
+edmonton,healthcare_10km,135,2026-12-04,amenities,2026-12-04T06:09:47Z
+edmonton,parks_10km,690,2026-12-04,amenities,2026-12-04T06:09:47Z
+edmonton,restaurants_10km,1646,2026-12-04,amenities,2026-12-04T06:09:47Z
+edmonton,schools_10km,289,2026-12-04,amenities,2026-12-04T06:09:47Z
+edmonton,transit_stops_10km,4321,2026-12-04,amenities,2026-12-04T06:09:47Z
+edmonton,universities_10km,20,2026-12-04,amenities,2026-12-04T06:09:47Z
 halifax,culture_10km,69,2026-11-30,amenities,2026-11-30T16:54:46Z
 halifax,healthcare_10km,66,2026-11-30,amenities,2026-11-30T16:54:46Z
 halifax,parks_10km,617,2026-11-30,amenities,2026-11-30T16:54:46Z
