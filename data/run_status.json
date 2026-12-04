@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T15:07:33Z",
+  "generated_at": "2026-12-04T22:38:22Z",
   "sources": [
     {
       "source": "weather",
@@ -8,15 +8,18 @@
       "state": "updated",
       "rows": 150,
       "cities": 30,
-      "fetched_at": "2026-12-04T15:07:33Z",
+      "fetched_at": "2026-12-04T22:38:22Z",
       "seconds": 1.2
     },
     {
       "source": "climate",
       "title": "Open-Meteo Historical Weather API",
       "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "state": "cached",
-      "fetched_at": "2026-12-04T06:09:47Z"
+      "state": "updated",
+      "rows": 180,
+      "cities": 30,
+      "fetched_at": "2026-12-04T22:38:22Z",
+      "seconds": 4.8
     },
     {
       "source": "air_quality",
@@ -25,8 +28,8 @@
       "state": "updated",
       "rows": 60,
       "cities": 30,
-      "fetched_at": "2026-12-04T15:07:33Z",
-      "seconds": 4.3
+      "fetched_at": "2026-12-04T22:38:22Z",
+      "seconds": 4.2
     },
     {
       "source": "crime",
@@ -39,11 +42,8 @@
       "source": "jobs",
       "title": "Statistics Canada – Labour Force Survey (14-10-0459-01)",
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410045901",
-      "state": "updated",
-      "rows": 60,
-      "cities": 30,
-      "fetched_at": "2026-12-04T15:07:33Z",
-      "seconds": 0.8
+      "state": "cached",
+      "fetched_at": "2026-12-04T15:07:33Z"
     },
     {
       "source": "population",
@@ -73,10 +73,10 @@
       "title": "TomTom Traffic Flow API",
       "url": "https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data",
       "state": "updated",
-      "rows": 58,
-      "cities": 29,
-      "fetched_at": "2026-12-04T15:07:33Z",
-      "seconds": 2.8
+      "rows": 60,
+      "cities": 30,
+      "fetched_at": "2026-12-04T22:38:22Z",
+      "seconds": 10.7
     }
   ]
 }
