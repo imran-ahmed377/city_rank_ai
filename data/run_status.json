@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:13:20Z",
+  "generated_at": "2026-12-08T16:55:55Z",
   "sources": [
     {
       "source": "weather",
@@ -8,18 +8,15 @@
       "state": "updated",
       "rows": 150,
       "cities": 30,
-      "fetched_at": "2026-12-08T05:13:20Z",
-      "seconds": 0.4
+      "fetched_at": "2026-12-08T16:55:55Z",
+      "seconds": 0.5
     },
     {
       "source": "climate",
       "title": "Open-Meteo Historical Weather API",
       "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "state": "updated",
-      "rows": 180,
-      "cities": 30,
-      "fetched_at": "2026-12-08T05:13:20Z",
-      "seconds": 6.7
+      "state": "cached",
+      "fetched_at": "2026-12-08T05:13:20Z"
     },
     {
       "source": "air_quality",
@@ -28,28 +25,22 @@
       "state": "updated",
       "rows": 60,
       "cities": 30,
-      "fetched_at": "2026-12-08T05:13:20Z",
-      "seconds": 6.1
+      "fetched_at": "2026-12-08T16:55:55Z",
+      "seconds": 5.1
     },
     {
       "source": "crime",
       "title": "Statistics Canada – Crime Severity Index (35-10-0026-01, 35-10-0188-01)",
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510002601",
-      "state": "updated",
-      "rows": 60,
-      "cities": 30,
-      "fetched_at": "2026-12-08T05:13:20Z",
-      "seconds": 1.3
+      "state": "cached",
+      "fetched_at": "2026-12-08T05:13:20Z"
     },
     {
       "source": "jobs",
       "title": "Statistics Canada – Labour Force Survey (14-10-0459-01)",
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410045901",
-      "state": "updated",
-      "rows": 60,
-      "cities": 30,
-      "fetched_at": "2026-12-08T05:13:20Z",
-      "seconds": 0.7
+      "state": "cached",
+      "fetched_at": "2026-12-08T05:13:20Z"
     },
     {
       "source": "population",
@@ -64,11 +55,8 @@
       "source": "housing",
       "title": "CMHC average rents via Statistics Canada (34-10-0133-01)",
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013301",
-      "state": "updated",
-      "rows": 60,
-      "cities": 30,
-      "fetched_at": "2026-12-08T05:13:20Z",
-      "seconds": 0.5
+      "state": "cached",
+      "fetched_at": "2026-12-08T05:13:20Z"
     },
     {
       "source": "amenities",
@@ -84,8 +72,8 @@
       "state": "updated",
       "rows": 60,
       "cities": 30,
-      "fetched_at": "2026-12-08T05:13:20Z",
-      "seconds": 0.0
+      "fetched_at": "2026-12-08T16:55:55Z",
+      "seconds": 0.7
     }
   ]
 }
