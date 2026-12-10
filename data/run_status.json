@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:02:42Z",
+  "generated_at": "2026-12-10T06:59:34Z",
   "sources": [
     {
       "source": "weather",
@@ -8,8 +8,8 @@
       "state": "updated",
       "rows": 150,
       "cities": 30,
-      "fetched_at": "2026-12-09T17:02:42Z",
-      "seconds": 1.6
+      "fetched_at": "2026-12-10T06:59:34Z",
+      "seconds": 16.5
     },
     {
       "source": "climate",
@@ -18,8 +18,8 @@
       "state": "updated",
       "rows": 180,
       "cities": 30,
-      "fetched_at": "2026-12-09T17:02:42Z",
-      "seconds": 6.8
+      "fetched_at": "2026-12-10T06:59:34Z",
+      "seconds": 3.8
     },
     {
       "source": "air_quality",
@@ -28,8 +28,8 @@
       "state": "updated",
       "rows": 60,
       "cities": 30,
-      "fetched_at": "2026-12-09T17:02:42Z",
-      "seconds": 4.2
+      "fetched_at": "2026-12-10T06:59:34Z",
+      "seconds": 3.3
     },
     {
       "source": "crime",
@@ -42,11 +42,8 @@
       "source": "jobs",
       "title": "Statistics Canada – Labour Force Survey (14-10-0459-01)",
       "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410045901",
-      "state": "updated",
-      "rows": 60,
-      "cities": 30,
-      "fetched_at": "2026-12-09T17:02:42Z",
-      "seconds": 0.8
+      "state": "cached",
+      "fetched_at": "2026-12-09T17:02:42Z"
     },
     {
       "source": "population",
@@ -78,7 +75,7 @@
       "state": "updated",
       "rows": 60,
       "cities": 30,
-      "fetched_at": "2026-12-09T17:02:42Z",
+      "fetched_at": "2026-12-10T06:59:34Z",
       "seconds": 0.0
     }
   ]
